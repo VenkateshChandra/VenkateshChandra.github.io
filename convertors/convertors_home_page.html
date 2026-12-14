@@ -1,16 +1,50 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
-  <title>Engineering Unit & Data Converters | Trends For Sale (TFS)</title>
+  <title>IEEE-754 Float & Radix Base Converter - Precision Engineering Math | TFS</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Precision engineering unit converters by TFS. IEEE-754 floating point converter, radix base converter, PCB mils, pressure, temperature, and data rates.">
+  <meta name="description"
+    content="Precision engineering calculators: IEEE-754 single/double float to hex decoder, multi-way radix base converter (binary, decimal, octal, hex), fuel economy, and pressure units.">
+  <meta name="keywords"
+    content="ieee 754 converter, float to hex converter online, radix base converter, binary to decimal, fuel economy converter, bar to psi">
+  <link rel="canonical" href="https://trendsforsale.com/convertors/convertors_home_page.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IEEE-754 Float & Radix Base Converter - Engineering Math | TFS">
+  <meta property="og:description"
+    content="Precision online calculators: IEEE-754 float/double to hex, radix base conversions, fuel economy, and pressure.">
+  <meta property="og:url" content="https://trendsforsale.com/convertors/convertors_home_page.html">
+  <meta property="og:image" content="https://trendsforsale.com/common_artifacts/icons/icon-512.png">
+
+  <!-- Schema.org SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TFS Engineering Unit & Data Converters",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "High-precision client-side calculators for IEEE-754 floating point decoding, radix bases, and engineering physics units."
+  }
+  </script>
+
+  <!-- Microsoft Clarity Analytics -->
+  <script src="../common_js/clarity.js"></script>
 
   <!-- Design System & Navbar Styles -->
   <link rel="stylesheet" href="../common_css/design_system.css?v=2.0">
-  <link rel="stylesheet" href="../common_css/navbar.css?v=2.0">
+  <link rel="stylesheet" href="../common_css/navbar.css?v=2.1">
   <link rel="stylesheet" href="convertors.css?v=2.0">
 </head>
+
 <body>
   <div class="site-wrapper">
     <!-- Common Global Header & Mobile Drawer Mount Point -->
@@ -27,7 +61,8 @@
           </div>
           <h1 class="conv-title">Engineering <span class="gradient-text">Converters</span></h1>
           <p class="conv-subtitle">
-            Instant, high-precision conversions across embedded computing standards, floating-point representations, and physical engineering measurements.
+            Instant, high-precision conversions across embedded computing standards, floating-point representations, and
+            physical engineering measurements.
           </p>
 
           <!-- Domain Category Filter Pills -->
@@ -66,7 +101,8 @@
                     <h3>Automotive Fuel Economy & Consumption</h3>
                     <span class="badge badge-accent">EPA / WLTP Standard</span>
                   </div>
-                  <p>Bidirectional conversions between metric, US customary, and UK imperial distance-per-volume units, plus inverse European fuel consumption.</p>
+                  <p>Bidirectional conversions between metric, US customary, and UK imperial distance-per-volume units,
+                    plus inverse European fuel consumption.</p>
                 </div>
               </div>
 
@@ -84,7 +120,7 @@
                 <h4 class="section-subhead">Live Synchronized Multi-Unit Matrix</h4>
                 <span class="matrix-subtext">Type in any box to recalculate all units simultaneously in real time</span>
               </div>
-              
+
               <div class="fuel-matrix-grid">
                 <!-- 1. KMPL -->
                 <div class="fuel-input-card">
@@ -271,7 +307,8 @@
                     <label for="radix-bin">Binary (Base 2)</label>
                     <button class="copy-btn" data-target="radix-bin">Copy</button>
                   </div>
-                  <input type="text" id="radix-bin" class="font-mono conv-input" value="0000 0101 0011 1001" autocomplete="off">
+                  <input type="text" id="radix-bin" class="font-mono conv-input" value="0000 0101 0011 1001"
+                    autocomplete="off">
                 </div>
 
                 <div class="input-block">
@@ -410,7 +447,8 @@
               <div class="card-head">
                 <div class="head-left">
                   <h3>Data Rate, Baud & Clock Period Solver</h3>
-                  <p>Convert serial baud rates, ethernet bandwidth, and clock frequencies into clock period duration (&tau;).</p>
+                  <p>Convert serial baud rates, ethernet bandwidth, and clock frequencies into clock period duration
+                    (&tau;).</p>
                 </div>
               </div>
 
@@ -432,7 +470,8 @@
 
                 <div class="conv-field">
                   <label for="period-output">Clock Period Duration (&tau;):</label>
-                  <input type="text" id="period-output" class="conv-input result-highlight font-mono" readonly value="62.5 ns">
+                  <input type="text" id="period-output" class="conv-input result-highlight font-mono" readonly
+                    value="62.5 ns">
                   <span class="meta-label" id="period-desc">T = 1 / Frequency</span>
                 </div>
               </div>
@@ -441,7 +480,8 @@
               <div class="quick-presets-box">
                 <span class="presets-label">Standard Embedded Clocks & Speeds:</span>
                 <div class="presets-chips">
-                  <button class="chip-preset-freq" data-val="115200" data-unit="hz">115.2 kbps UART (8.68 &mu;s)</button>
+                  <button class="chip-preset-freq" data-val="115200" data-unit="hz">115.2 kbps UART (8.68
+                    &mu;s)</button>
                   <button class="chip-preset-freq" data-val="500000" data-unit="hz">500 kbps CAN (2.0 &mu;s)</button>
                   <button class="chip-preset-freq" data-val="16" data-unit="mhz">16 MHz Arduino (62.5 ns)</button>
                   <button class="chip-preset-freq" data-val="80" data-unit="mhz">80 MHz CAN-FD Clock (12.5 ns)</button>
@@ -589,4 +629,5 @@
   <script src="../common_js/auth.js"></script>
   <script src="convertors.js"></script>
 </body>
+
 </html>

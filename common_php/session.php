@@ -16,15 +16,19 @@ function start_secure_session() {
                  || (!empty($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443)
                  || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
 
-        // Configure hardened session cookie params before starting session
-        session_set_cookie_params([
-            'lifetime' => 86400, // 24 hours
-            'path'     => '/',
-            'domain'   => '',
-            'secure'   => $is_https,
-            'httponly' => true,      // Prevents JavaScript access (mitigates XSS cookie theft)
-            'samesite' => 'Lax'      // CSRF protection for top-level navigation
-        ]);
+        // Configure hardened session cookie params before starting session (PHP 7.2 & 7.3+ compatible)
+        if (PHP_VERSION_ID >= 70300) {
+            session_set_cookie_params([
+                'lifetime' => 86400, // 24 hours
+                'path'     => '/',
+                'domain'   => '',
+                'secure'   => $is_https,
+                'httponly' => true,      // Prevents JavaScript access (mitigates XSS cookie theft)
+                'samesite' => 'Lax'      // CSRF protection for top-level navigation
+            ]);
+        } else {
+            session_set_cookie_params(86400, '/; samesite=Lax', '', $is_https, true);
+        }
 
         session_start();
 

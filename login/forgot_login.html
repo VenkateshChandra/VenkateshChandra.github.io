@@ -2,10 +2,17 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <title>Forgot Password | Trends For Sale (TFS)</title>
+  <title>Account Recovery - Forgot Password or Username | Trends For Sale (TFS)</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reset your password or recover your username securely for your Trends For Sale developer account.">
+
+  <!-- Microsoft Clarity Analytics -->
+  <script src="../common_js/clarity.js"></script>
+
+  <!-- Design System & Navbar Styles -->
   <link rel="stylesheet" href="../common_css/design_system.css">
   <link rel="stylesheet" href="../common_css/navbar.css">
+  
   <style>
     .auth-page-wrapper {
       min-height: 100vh;
@@ -13,49 +20,368 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 24px;
-      background: var(--bg-primary);
+      padding: 32px 20px;
       position: relative;
+      overflow-x: hidden;
+      background: var(--bg-primary);
+    }
+    .auth-bg-glow {
+      position: absolute;
+      width: 650px;
+      height: 450px;
+      background: radial-gradient(circle, var(--accent-cyan-glow) 0%, rgba(99, 102, 241, 0.15) 50%, transparent 70%);
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
     }
     .auth-card {
-      max-width: 440px;
+      position: relative;
+      z-index: 1;
       width: 100%;
-      text-align: center;
+      max-width: 470px;
       padding: 36px 32px;
     }
-    .auth-icon-wrap {
-      width: 52px;
-      height: 52px;
+    .auth-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .auth-logo-badge {
+      width: 48px;
+      height: 48px;
       border-radius: var(--radius-md);
-      background: rgba(0, 229, 255, 0.12);
-      color: var(--accent-cyan);
+      background: var(--gradient-brand);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 20px;
+      margin: 0 auto 16px;
+      box-shadow: 0 0 20px var(--accent-cyan-glow);
+      text-decoration: none;
     }
-    .auth-icon-wrap svg {
+    .auth-logo-badge svg {
       width: 26px;
       height: 26px;
+      fill: #ffffff;
+    }
+    .auth-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .auth-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Tab switcher */
+    .recovery-tabs {
+      display: flex;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin-bottom: 22px;
+      gap: 4px;
+    }
+    .recovery-tab-btn {
+      flex: 1;
+      padding: 9px 12px;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-align: center;
+    }
+    .recovery-tab-btn.active {
+      background: var(--accent-cyan);
+      color: #000000;
+      box-shadow: 0 2px 8px var(--accent-cyan-glow);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .auth-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .auth-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .auth-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+      transition: all var(--transition-fast);
+    }
+    .auth-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan-glow);
+    }
+
+    .auth-alert {
+      display: none;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .auth-alert.error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #f87171;
+    }
+    .auth-alert.success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+    }
+
+    .otp-input-field {
+      letter-spacing: 0.28em;
+      font-family: var(--font-mono, monospace);
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      background: rgba(0, 229, 255, 0.05);
+      border-color: var(--accent-cyan);
+    }
+
+    .recovered-box {
+      display: none;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid var(--accent-cyan);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+      margin-top: 14px;
+    }
+    .recovered-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .recovered-username {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      font-family: var(--font-mono, monospace);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .auth-footer-text {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .alt-toggle-link {
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+      cursor: pointer;
+      text-decoration: underline;
+      display: inline-block;
+      margin-top: 4px;
     }
   </style>
 </head>
 <body class="auth-page-wrapper">
+  <div class="auth-bg-glow"></div>
+  
   <div class="glass-card auth-card">
-    <div class="auth-icon-wrap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-      </svg>
+    <div class="auth-header">
+      <a href="../home/home_page.html" class="auth-logo-badge" title="TFS Home">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </a>
+      <h2 class="auth-title">Account Recovery</h2>
+      <p class="auth-subtitle">Verify your identity via Email OTP or registered phone</p>
     </div>
-    <span class="badge badge-pulse" style="margin-bottom: 16px;">Account Recovery</span>
-    <h2 style="margin-bottom: 10px;">Forgot Password</h2>
-    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5; margin-bottom: 24px;">
-      Automated password reset via email will be available in the next deployment. If you need immediate assistance with your test credentials, please contact support.
+
+    <!-- Mode Selector Tabs -->
+    <div class="recovery-tabs">
+      <button type="button" class="recovery-tab-btn active" data-tab="tab-reset-password">
+        Reset Password
+      </button>
+      <button type="button" class="recovery-tab-btn" data-tab="tab-recover-username">
+        Find Username
+      </button>
+    </div>
+
+    <!-- TAB 1: RESET PASSWORD -->
+    <div id="tab-reset-password" class="tab-content active">
+      <form id="resetPasswordForm" class="auth-form" onsubmit="return false;" autocomplete="on">
+        <input type="hidden" name="csrf_token" value="">
+
+        <!-- Primary Option: Email OTP -->
+        <div class="auth-group" id="resetEmailGroup">
+          <label for="reset_email">Registered Email Address</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="email" id="reset_email" name="email" class="auth-input" placeholder="you@domain.com" style="flex: 1;" autocomplete="email">
+            <button type="button" id="sendResetOtpBtn" class="btn btn-secondary btn-sm" style="white-space: nowrap; padding: 0 16px;">
+              Send Code
+            </button>
+          </div>
+          <span id="resetOtpStatusHint" style="font-size: 0.78rem; color: var(--accent-cyan); display: none; margin-top: 2px;"></span>
+        </div>
+
+        <div class="auth-group" id="resetOtpGroup" style="display: none;">
+          <label for="reset_otpCode">6-Digit Email Verification Code</label>
+          <input type="text" id="reset_otpCode" name="otpCode" class="auth-input otp-input-field" placeholder="123456" maxlength="6" pattern="[0-9]{6}">
+        </div>
+
+        <!-- Alternative: Username & Phone (expandable toggle) -->
+        <div style="font-size: 0.8rem; text-align: right;">
+          <span id="toggleResetAltBtn" class="alt-toggle-link">Or verify using Username &amp; Phone &darr;</span>
+        </div>
+
+        <div id="resetAltSection" style="display: none; border-top: 1px dashed var(--border-card); padding-top: 12px; gap: 12px; flex-direction: column;">
+          <div class="auth-group">
+            <label for="reset_username">Account Username</label>
+            <input type="text" id="reset_username" name="username" class="auth-input" placeholder="e.g. johndoe" autocomplete="username">
+          </div>
+          <div class="auth-group">
+            <label for="reset_mobile">Registered Phone Number</label>
+            <input type="tel" id="reset_mobile" name="mobileNumber" class="auth-input" placeholder="e.g. 9876543210" autocomplete="tel">
+          </div>
+          <div class="auth-group">
+            <label for="reset_dob">Date of Birth</label>
+            <input type="date" id="reset_dob" name="dateOfBirth" class="auth-input">
+          </div>
+        </div>
+
+        <!-- New Password Fields -->
+        <div class="auth-group">
+          <label for="reset_new_password">New Password (Min. 8 characters)</label>
+          <input type="password" id="reset_new_password" name="newPassword" class="auth-input" placeholder="••••••••" required minlength="8" autocomplete="new-password">
+        </div>
+
+        <div class="auth-group">
+          <label for="reset_confirm_password">Confirm New Password</label>
+          <input type="password" id="reset_confirm_password" name="confirmPassword" class="auth-input" placeholder="••••••••" required minlength="8" autocomplete="new-password">
+        </div>
+
+        <button type="submit" id="resetSubmitBtn" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 4px;">
+          Update &amp; Reset Password
+        </button>
+      </form>
+    </div>
+
+    <!-- TAB 2: RECOVER USERNAME -->
+    <div id="tab-recover-username" class="tab-content">
+      <form id="recoverUsernameForm" class="auth-form" onsubmit="return false;" autocomplete="on">
+        <input type="hidden" name="csrf_token" value="">
+
+        <!-- Primary Option: Email OTP -->
+        <div class="auth-group">
+          <label for="recover_email">Registered Email Address</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="email" id="recover_email" name="email" class="auth-input" placeholder="you@domain.com" style="flex: 1;" autocomplete="email">
+            <button type="button" id="sendRecoverOtpBtn" class="btn btn-secondary btn-sm" style="white-space: nowrap; padding: 0 16px;">
+              Send Code
+            </button>
+          </div>
+          <span id="recoverOtpStatusHint" style="font-size: 0.78rem; color: var(--accent-cyan); display: none; margin-top: 2px;"></span>
+        </div>
+
+        <div class="auth-group" id="recoverOtpGroup" style="display: none;">
+          <label for="recover_otpCode">6-Digit Verification Code</label>
+          <input type="text" id="recover_otpCode" name="otpCode" class="auth-input otp-input-field" placeholder="123456" maxlength="6" pattern="[0-9]{6}">
+        </div>
+
+        <!-- Alternative: Phone Number (expandable toggle) -->
+        <div style="font-size: 0.8rem; text-align: right;">
+          <span id="toggleRecoverAltBtn" class="alt-toggle-link">Or find using registered Phone &darr;</span>
+        </div>
+
+        <div id="recoverAltSection" style="display: none; border-top: 1px dashed var(--border-card); padding-top: 12px; gap: 12px; flex-direction: column;">
+          <div class="auth-group">
+            <label for="recover_mobile">Registered Phone Number</label>
+            <input type="tel" id="recover_mobile" name="mobileNumber" class="auth-input" placeholder="e.g. 9876543210" autocomplete="tel">
+          </div>
+          <div class="auth-group">
+            <label for="recover_dob">Date of Birth (Optional)</label>
+            <input type="date" id="recover_dob" name="dateOfBirth" class="auth-input">
+          </div>
+        </div>
+
+        <button type="submit" id="recoverSubmitBtn" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 4px;">
+          Find My Username
+        </button>
+
+        <div id="recoveredResultBox" class="recovered-box">
+          <div class="recovered-label">Username Found</div>
+          <span id="recoveredUsernameDisplay" class="recovered-username"></span>
+          <a id="proceedToLoginBtn" href="login.html" class="btn btn-primary" style="width: 100%;">
+            Proceed to Sign In &rarr;
+          </a>
+        </div>
+      </form>
+    </div>
+
+    <p class="auth-footer-text">
+      Remember your credentials? <a href="login.html">Back to Sign In</a>
     </p>
-    <a href="login.html" class="btn btn-primary" style="width: 100%;">
-      &larr; Back to Sign In
-    </a>
   </div>
+
+  <!-- Scripts -->
+  <script src="../common_js/navbar.js"></script>
+  <script src="../common_js/auth.js?v=2.3"></script>
+  <script>
+    // Inspect URL parameters for instant prompt display fallback
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var status = params.get('status');
+      var msg = params.get('msg');
+      var tab = params.get('tab');
+      var recoveredUser = params.get('user');
+
+      if (tab === 'tab-recover-username') {
+        var btn = document.querySelector('[data-tab="tab-recover-username"]');
+        if (btn) btn.click();
+      }
+
+      if (status && msg) {
+        var activeTab = tab === 'tab-recover-username' ? document.getElementById('recoverUsernameForm') : document.getElementById('resetPasswordForm');
+        if (activeTab && typeof showFormAlert === 'function') {
+          showFormAlert(activeTab, decodeURIComponent(msg), status === 'success' ? 'success' : 'error');
+        }
+      }
+
+      if (recoveredUser) {
+        var resultBox = document.getElementById('recoveredResultBox');
+        var displayElem = document.getElementById('recoveredUsernameDisplay');
+        if (resultBox && displayElem) {
+          displayElem.textContent = decodeURIComponent(recoveredUser);
+          resultBox.style.display = 'block';
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
