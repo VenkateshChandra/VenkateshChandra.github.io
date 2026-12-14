@@ -1,0 +1,98 @@
+{
+  "name": "Trends For Sale (TFS) Engineering Studio",
+  "short_name": "TFS Studio",
+  "description": "Embedded engineering utilities, Web Serial monitor, CAN bus packet analyzer, precision converters, and offline digital studios.",
+  "start_url": "./home/home_page.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "categories": [
+    "utilities",
+    "developer-tools",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "common_artifacts/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "common_artifacts/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "common_artifacts/icons/tfs_icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Serial Terminal",
+      "short_name": "Serial",
+      "description": "Web Serial USB/COM Port Monitor",
+      "url": "./serial_term/serial_term.html",
+      "icons": [
+        {
+          "src": "common_artifacts/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "CAN Bus Analyzer",
+      "short_name": "CAN Analyzer",
+      "description": "Vector & SLCAN Trace Inspector",
+      "url": "./can_analysis/can_analyzer.html",
+      "icons": [
+        {
+          "src": "common_artifacts/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Unit & Radix Converters",
+      "short_name": "Converters",
+      "description": "IEEE-754, Radix & Engineering Units",
+      "url": "./convertors/convertors_home_page.html",
+      "icons": [
+        {
+          "src": "common_artifacts/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "PDF Document Studio",
+      "short_name": "PDF Studio",
+      "description": "In-Browser Merge, Split, Rotate & Watermark",
+      "url": "./pdf_tools/pdf_studio.html",
+      "icons": [
+        {
+          "src": "common_artifacts/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Image & Asset Studio",
+      "short_name": "Image Studio",
+      "description": "WebP Transcoder & OLED/TFT C-Array Generator",
+      "url": "./image_tools/image_studio.html",
+      "icons": [
+        {
+          "src": "common_artifacts/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# ===================================================================
+# TRENDS FOR SALE (TFS) - SEARCH ENGINE CRAWLER DIRECTIVES
+# ===================================================================
+# Directives for Googlebot, Bingbot, DuckDuckBot, Baiduspider, Yandex
+
+User-agent: *
+Allow: /
+Allow: /home/
+Allow: /tools/
+Allow: /serial_term/
+Allow: /can_analysis/
+Allow: /convertors/
+Allow: /pdf_tools/
+Allow: /image_tools/
+Allow: /blog/
+Allow: /about/
+Allow: /contact/
+Allow: /common_artifacts/
+Allow: /common_css/
+Allow: /common_js/
+
+# Protect private backend APIs, session data & admin folders
+Disallow: /common_php/
+Disallow: /common_data/
+Disallow: /admin_pages/
+Disallow: /user_pages/
+
+# Canonical Sitemap Index
+Sitemap: https://trendsforsale.com/sitemap.xml
+

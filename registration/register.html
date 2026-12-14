@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <title>Create Account | Trends For Sale (TFS)</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Register for a Trends For Sale developer account to access advanced embedded tools and calculators.">
+  <meta name="description"
+    content="Register for a Trends For Sale developer account to access advanced embedded tools and calculators.">
+
+  <!-- Microsoft Clarity Analytics -->
+  <script src="../common_js/clarity.js"></script>
 
   <!-- Design System & Navbar Styles -->
   <link rel="stylesheet" href="../common_css/design_system.css">
   <link rel="stylesheet" href="../common_css/navbar.css">
-  
+
   <style>
     .auth-page-wrapper {
       min-height: 100vh;
@@ -22,6 +27,7 @@
       overflow-x: hidden;
       background: var(--bg-primary);
     }
+
     .auth-bg-glow {
       position: absolute;
       width: 700px;
@@ -31,17 +37,20 @@
       z-index: 0;
       pointer-events: none;
     }
+
     .auth-card {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 480px;
+      max-width: 490px;
       padding: 36px 32px;
     }
+
     .auth-header {
       text-align: center;
       margin-bottom: 24px;
     }
+
     .auth-logo-badge {
       width: 48px;
       height: 48px;
@@ -53,55 +62,65 @@
       margin: 0 auto 16px;
       box-shadow: 0 0 20px var(--accent-cyan-glow);
     }
+
     .auth-logo-badge svg {
       width: 26px;
       height: 26px;
       fill: #ffffff;
     }
+
     .auth-title {
       font-size: 1.6rem;
       font-weight: 800;
       margin-bottom: 6px;
     }
+
     .auth-subtitle {
       font-size: 0.88rem;
       color: var(--text-muted);
     }
+
     .auth-form {
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
+
     .form-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
+
     .auth-group {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
+
     .auth-group label {
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-secondary);
     }
+
     .auth-input {
       background: var(--bg-surface);
       border: 1px solid var(--border-card);
       border-radius: var(--radius-md);
-      padding: 9px 12px;
+      padding: 10px 14px;
       color: var(--text-primary);
       font-family: var(--font-body);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       outline: none;
       transition: all var(--transition-fast);
     }
+
     .auth-input:focus {
       border-color: var(--accent-cyan);
       box-shadow: 0 0 10px var(--accent-cyan-glow);
     }
+
     .auth-alert {
       display: none;
       padding: 10px 14px;
@@ -109,23 +128,38 @@
       font-size: 0.85rem;
       font-weight: 500;
       margin-bottom: 12px;
+      line-height: 1.45;
     }
+
     .auth-alert.error {
       background: rgba(239, 68, 68, 0.15);
       border: 1px solid rgba(239, 68, 68, 0.35);
       color: #f87171;
     }
+
     .auth-alert.success {
       background: rgba(16, 185, 129, 0.15);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: #34d399;
     }
+
+    .otp-input-field {
+      letter-spacing: 0.28em;
+      font-family: var(--font-mono, monospace);
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      background: rgba(0, 229, 255, 0.05);
+      border-color: var(--accent-cyan);
+    }
+
     .auth-footer-text {
       text-align: center;
       font-size: 0.85rem;
       color: var(--text-muted);
       margin-top: 20px;
     }
+
     @media (max-width: 480px) {
       .form-row-2 {
         grid-template-columns: 1fr;
@@ -133,39 +167,68 @@
     }
   </style>
 </head>
+
 <body class="auth-page-wrapper">
   <div class="auth-bg-glow"></div>
-  
+
   <div class="glass-card auth-card">
     <div class="auth-header">
       <a href="../home/home_page.html" class="auth-logo-badge" title="TFS Home">
         <svg viewBox="0 0 24 24">
-          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
         </svg>
       </a>
       <h2 class="auth-title">Create Account</h2>
       <p class="auth-subtitle">Join the Trends For Sale engineering platform</p>
     </div>
 
-    <form id="registerForm" method="post" action="register.php" class="auth-form" autocomplete="on">
-      <!-- Hidden CSRF token field -->
+    <form id="registerForm" class="auth-form" onsubmit="return false;" autocomplete="on">
       <input type="hidden" name="csrf_token" value="">
 
+      <!-- Name Fields -->
       <div class="form-row-2">
         <div class="auth-group">
           <label for="firstName">First Name</label>
-          <input type="text" id="firstName" name="firstName" class="auth-input" placeholder="First name" required>
+          <input type="text" id="firstName" name="firstName" class="auth-input" placeholder="First name" required
+            autocomplete="given-name">
         </div>
         <div class="auth-group">
           <label for="lastName">Last Name</label>
-          <input type="text" id="lastName" name="lastName" class="auth-input" placeholder="Last name" required>
+          <input type="text" id="lastName" name="lastName" class="auth-input" placeholder="Last name" required
+            autocomplete="family-name">
         </div>
       </div>
 
+      <!-- Email Address & OTP Request Row -->
+      <div class="auth-group">
+        <label for="email">Email Address (Verification Required)</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="email" id="email" name="email" class="auth-input" placeholder="you@domain.com" required
+            style="flex: 1;" autocomplete="email">
+          <button type="button" id="sendRegOtpBtn" class="btn btn-secondary btn-sm"
+            style="white-space: nowrap; padding: 0 16px;">
+            Send Code
+          </button>
+        </div>
+        <span id="regOtpStatusHint"
+          style="font-size: 0.78rem; color: var(--accent-cyan); display: none; margin-top: 2px;"></span>
+      </div>
+
+      <!-- 6-Digit Email Verification Code Input -->
+      <div class="auth-group" id="regOtpGroup" style="display: none;">
+        <label for="otpCode">6-Digit Verification Code</label>
+        <input type="text" id="otpCode" name="otpCode" class="auth-input otp-input-field" placeholder="123456"
+          maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code">
+        <span style="font-size: 0.76rem; color: var(--text-muted);">Enter the 6-digit PIN sent to your email. Valid for
+          10 minutes.</span>
+      </div>
+
+      <!-- Optional Contact & Details -->
       <div class="form-row-2">
         <div class="auth-group">
           <label for="mobileNumber">Phone / Mobile</label>
-          <input type="tel" id="mobileNumber" name="mobileNumber" class="auth-input" placeholder="+1234567890">
+          <input type="tel" id="mobileNumber" name="mobileNumber" class="auth-input" placeholder="+1234567890"
+            autocomplete="tel">
         </div>
         <div class="auth-group">
           <label for="dateOfBirth">Date of Birth</label>
@@ -173,18 +236,22 @@
         </div>
       </div>
 
+      <!-- Credentials -->
       <div class="auth-group">
         <label for="username">Username</label>
-        <input type="text" id="username" name="username" class="auth-input" placeholder="Letters, numbers, underscores" required pattern="[a-zA-Z0-9_]{3,30}" title="3-30 alphanumeric characters and underscores only">
+        <input type="text" id="username" name="username" class="auth-input" placeholder="Letters, numbers, underscores"
+          required pattern="[a-zA-Z0-9_]{3,30}" title="3-30 alphanumeric characters and underscores only"
+          autocomplete="username">
       </div>
 
       <div class="auth-group">
         <label for="password">Password (Min. 8 characters)</label>
-        <input type="password" id="password" name="password" class="auth-input" placeholder="••••••••" required minlength="8">
+        <input type="password" id="password" name="password" class="auth-input" placeholder="••••••••" required
+          minlength="8" autocomplete="new-password">
       </div>
 
-      <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 6px;">
-        Register Account
+      <button type="submit" id="regSubmitBtn" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 6px;">
+        Verify &amp; Create Account
       </button>
     </form>
 
@@ -195,6 +262,7 @@
 
   <!-- Scripts -->
   <script src="../common_js/navbar.js"></script>
-  <script src="../common_js/auth.js"></script>
+  <script src="../common_js/auth.js?v=2.3"></script>
 </body>
+
 </html>

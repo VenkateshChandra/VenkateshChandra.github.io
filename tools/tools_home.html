@@ -1,16 +1,50 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
-  <title>Tools Suite & Dashboard | Trends For Sale (TFS)</title>
+  <title>Hardware Tools & Engineering Utilities Suite | TFS Studio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore the unified Trends For Sale engineering toolkit. In-browser hardware terminals, bus protocol analyzers, programmer calculators, and radix converters.">
+  <meta name="description"
+    content="Explore the unified Trends For Sale engineering toolkit. Browser-based Web Serial monitor, Vector CAN bus analyzer, IEEE-754 radix calculators, and client-side PDF/Image studios.">
+  <meta name="keywords"
+    content="embedded engineering tools, web serial analyzer, can bus tools online, electronic engineering calculators, online developer tools">
+  <link rel="canonical" href="https://trendsforsale.com/tools/tools_home.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hardware Tools & Engineering Utilities Suite | TFS Studio">
+  <meta property="og:description"
+    content="Unified engineering workspace: Web Serial Terminal, CAN Bus Analyzer, precision calculators, and private digital studios.">
+  <meta property="og:url" content="https://trendsforsale.com/tools/tools_home.html">
+  <meta property="og:image" content="https://trendsforsale.com/common_artifacts/icons/icon-512.png">
+
+  <!-- Schema.org SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TFS Engineering Tools Suite",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Comprehensive suite of client-side embedded hardware analyzers, serial terminals, calculators, and digital utilities."
+  }
+  </script>
+
+  <!-- Microsoft Clarity Analytics -->
+  <script src="../common_js/clarity.js"></script>
 
   <!-- Design System & Navbar Styles -->
   <link rel="stylesheet" href="../common_css/design_system.css?v=2.0">
-  <link rel="stylesheet" href="../common_css/navbar.css?v=2.0">
+  <link rel="stylesheet" href="../common_css/navbar.css?v=2.1">
   <link rel="stylesheet" href="tools_dashboard.css?v=2.0">
 </head>
+
 <body>
   <div class="site-wrapper">
     <!-- Common Global Header & Mobile Drawer Mount Point -->
@@ -27,26 +61,33 @@
           </div>
           <h1 class="dash-title">Engineering Tools <span class="gradient-text">Directory</span></h1>
           <p class="dash-subtitle">
-            A unified suite of high-performance in-browser tools built for embedded developers, firmware engineers, and hardware hackers.
+            A unified suite of high-performance in-browser tools built for embedded developers, firmware engineers, and
+            hardware hackers.
           </p>
 
           <!-- Search & Filter Bar -->
           <div class="search-filter-box glass-card">
             <div class="search-input-wrap">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"/>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
-              <input type="text" id="tool-search" placeholder="Search tools by name, tag, or protocol (e.g., 'serial', 'can', 'bitwise', 'hex', 'baud')..." autocomplete="off">
-              <button id="clear-search-btn" class="clear-search-btn" title="Clear search" style="display: none;">&times;</button>
+              <input type="text" id="tool-search"
+                placeholder="Search tools by name, tag, or protocol (e.g., 'serial', 'can', 'bitwise', 'hex', 'baud')..."
+                autocomplete="off">
+              <button id="clear-search-btn" class="clear-search-btn" title="Clear search"
+                style="display: none;">&times;</button>
             </div>
 
             <div class="filter-pills" id="filter-pills">
               <button class="pill active" data-filter="all">All Tools (<span id="count-all">9</span>)</button>
-              <button class="pill" data-filter="hardware">Hardware &amp; Serial (<span id="count-hardware">3</span>)</button>
-              <button class="pill" data-filter="converters">Converters &amp; Radix (<span id="count-converters">2</span>)</button>
+              <button class="pill" data-filter="hardware">Hardware &amp; Serial (<span
+                  id="count-hardware">3</span>)</button>
+              <button class="pill" data-filter="converters">Converters &amp; Radix (<span
+                  id="count-converters">2</span>)</button>
               <button class="pill" data-filter="media">Documents &amp; Media (<span id="count-media">2</span>)</button>
-              <button class="pill" data-filter="calculators">Calculators (<span id="count-calculators">2</span>)</button>
+              <button class="pill" data-filter="calculators">Calculators (<span
+                  id="count-calculators">2</span>)</button>
             </div>
           </div>
         </div>
@@ -61,7 +102,8 @@
                 <span class="widget-icon">⚡</span>
                 <div>
                   <h3 class="widget-heading">Live Radix & Base Converter</h3>
-                  <p class="widget-sub">Type into any box &mdash; all other representations calculate automatically in real time.</p>
+                  <p class="widget-sub">Type into any box &mdash; all other representations calculate automatically in
+                    real time.</p>
                 </div>
               </div>
               <button id="reset-converter-btn" class="btn btn-secondary btn-sm">Reset</button>
@@ -94,13 +136,14 @@
         <div class="section-container">
           <div class="tools-directory-grid" id="tools-container">
             <!-- Tool 1: Serial Terminal (Live) -->
-            <div class="glass-card tool-dir-card" data-category="hardware" data-keywords="serial com uart terminal usb baud esp32 arduino hardware">
+            <div class="glass-card tool-dir-card" data-category="hardware"
+              data-keywords="serial com uart terminal usb baud esp32 arduino hardware">
               <div class="tool-card-top">
                 <div class="tool-icon-box cyan">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                    <line x1="8" y1="21" x2="16" y2="21"/>
-                    <line x1="12" y1="17" x2="12" y2="21"/>
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
+                    <line x1="12" y1="17" x2="12" y2="21" />
                   </svg>
                 </div>
                 <div class="tool-badges">
@@ -110,7 +153,8 @@
               </div>
               <h3 class="tool-title">Pro Web Serial Terminal</h3>
               <p class="tool-summary">
-                Direct in-browser communication with USB and COM microcontrollers up to 921,600 baud. Features live traffic counters, HEX/ASCII inspection, and DTR/RTS pin reset controls.
+                Direct in-browser communication with USB and COM microcontrollers up to 921,600 baud. Features live
+                traffic counters, HEX/ASCII inspection, and DTR/RTS pin reset controls.
               </p>
               <div class="tool-tags">
                 <span class="tag">Web Serial</span>
@@ -126,11 +170,12 @@
             </div>
 
             <!-- Tool 2: CAN Bus Analyzer -->
-            <div class="glass-card tool-dir-card" data-category="hardware" data-keywords="can bus automotive packet dbc obd2 analyzer telemetry frames">
+            <div class="glass-card tool-dir-card" data-category="hardware"
+              data-keywords="can bus automotive packet dbc obd2 analyzer telemetry frames">
               <div class="tool-card-top">
                 <div class="tool-icon-box purple">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                   </svg>
                 </div>
                 <div class="tool-badges">
@@ -140,7 +185,9 @@
               </div>
               <h3 class="tool-title">CAN Bus Protocol Analyzer</h3>
               <p class="tool-summary">
-                High-speed Controller Area Network frame sniffer. Supports Vector Hardware (vxlapi), Web Serial SLCAN, and built-in ECU simulation with live ID trace tables, periodic frame injection, and DBC telemetry decoding.
+                High-speed Controller Area Network frame sniffer. Supports Vector Hardware (vxlapi), Web Serial SLCAN,
+                and built-in ECU simulation with live ID trace tables, periodic frame injection, and DBC telemetry
+                decoding.
               </p>
               <div class="tool-tags">
                 <span class="tag">Vector vxlapi</span>
@@ -157,12 +204,13 @@
             </div>
 
             <!-- Tool 3: I2C & SPI Protocol Analyzers -->
-            <div class="glass-card tool-dir-card" data-category="hardware" data-keywords="i2c spi bus sensor eeprom register analyzer cpol cpha address">
+            <div class="glass-card tool-dir-card" data-category="hardware"
+              data-keywords="i2c spi bus sensor eeprom register analyzer cpol cpha address">
               <div class="tool-card-top">
                 <div class="tool-icon-box amber">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="M12 7v5l3 3"/>
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 3" />
                   </svg>
                 </div>
                 <div class="tool-badges">
@@ -171,7 +219,8 @@
               </div>
               <h3 class="tool-title">I2C & SPI Bus Analyzers</h3>
               <p class="tool-summary">
-                7-bit and 10-bit I2C device address scanner with ACK/NACK inspection, alongside multi-mode SPI clock polarity (CPOL/CPHA) visualizer and EEPROM memory hex dump editor.
+                7-bit and 10-bit I2C device address scanner with ACK/NACK inspection, alongside multi-mode SPI clock
+                polarity (CPOL/CPHA) visualizer and EEPROM memory hex dump editor.
               </p>
               <div class="tool-tags">
                 <span class="tag">I2C Scanner</span>
@@ -186,13 +235,14 @@
             </div>
 
             <!-- Tool 4: 64-Bit Programmer Calculator -->
-            <div class="glass-card tool-dir-card" data-category="calculators" data-keywords="programmer calculator bitwise and or xor not shifts binary hex endianness">
+            <div class="glass-card tool-dir-card" data-category="calculators"
+              data-keywords="programmer calculator bitwise and or xor not shifts binary hex endianness">
               <div class="tool-card-top">
                 <div class="tool-icon-box emerald">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="4" y="2" width="16" height="20" rx="2"/>
-                    <line x1="8" y1="6" x2="16" y2="6"/>
-                    <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>
+                    <rect x="4" y="2" width="16" height="20" rx="2" />
+                    <line x1="8" y1="6" x2="16" y2="6" />
+                    <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01" />
                   </svg>
                 </div>
                 <div class="tool-badges">
@@ -201,7 +251,8 @@
               </div>
               <h3 class="tool-title">64-Bit Programmer Calculator</h3>
               <p class="tool-summary">
-                Bitwise arithmetic engine supporting QWORD, DWORD, WORD, and BYTE precisions. Perform bitwise AND, OR, XOR, NOT, logical/arithmetic shifts, and instant Big &harr; Little Endian byte flips.
+                Bitwise arithmetic engine supporting QWORD, DWORD, WORD, and BYTE precisions. Perform bitwise AND, OR,
+                XOR, NOT, logical/arithmetic shifts, and instant Big &harr; Little Endian byte flips.
               </p>
               <div class="tool-tags">
                 <span class="tag">64-bit Bitwise</span>
@@ -217,15 +268,16 @@
             </div>
 
             <!-- Tool 5: Radix & IEEE-754 Float Converter -->
-            <div class="glass-card tool-dir-card" data-category="converters" data-keywords="radix ieee 754 float converter hex decimal binary single precision kmpl mpl mpg fuel economy automotive lp100km">
+            <div class="glass-card tool-dir-card" data-category="converters"
+              data-keywords="radix ieee 754 float converter hex decimal binary single precision kmpl mpl mpg fuel economy automotive lp100km">
               <div class="tool-card-top">
                 <div class="tool-icon-box cyan">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="16 3 21 3 21 8"/>
-                    <line x1="4" y1="20" x2="21" y2="3"/>
-                    <polyline points="21 16 21 21 16 21"/>
-                    <line x1="15" y1="15" x2="21" y2="21"/>
-                    <line x1="4" y1="4" x2="9" y2="9"/>
+                    <polyline points="16 3 21 3 21 8" />
+                    <line x1="4" y1="20" x2="21" y2="3" />
+                    <polyline points="21 16 21 21 16 21" />
+                    <line x1="15" y1="15" x2="21" y2="21" />
+                    <line x1="4" y1="4" x2="9" y2="9" />
                   </svg>
                 </div>
                 <div class="tool-badges">
@@ -235,7 +287,8 @@
               </div>
               <h3 class="tool-title">Engineering & Automotive Converters</h3>
               <p class="tool-summary">
-                Comprehensive suite featuring Automotive Fuel Economy (KMPL, MPL, MPG US/UK, L/100km), 32-bit IEEE-754 floating point analyzer, multi-base radix engine, and PCB trace solvers.
+                Comprehensive suite featuring Automotive Fuel Economy (KMPL, MPL, MPG US/UK, L/100km), 32-bit IEEE-754
+                floating point analyzer, multi-base radix engine, and PCB trace solvers.
               </p>
               <div class="tool-tags">
                 <span class="tag">KMPL / MPG / L/100km</span>
@@ -251,12 +304,13 @@
             </div>
 
             <!-- Tool 6: UART & CAN Bit Timing Calculator -->
-            <div class="glass-card tool-dir-card" data-category="calculators" data-keywords="baud rate bit timing prescaler clock tq sjw error tolerance uart can">
+            <div class="glass-card tool-dir-card" data-category="calculators"
+              data-keywords="baud rate bit timing prescaler clock tq sjw error tolerance uart can">
               <div class="tool-card-top">
                 <div class="tool-icon-box purple">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <polyline points="12 6 12 12 16 14"/>
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
                   </svg>
                 </div>
                 <div class="tool-badges">
@@ -265,7 +319,8 @@
               </div>
               <h3 class="tool-title">UART & CAN Bit Timing Engine</h3>
               <p class="tool-summary">
-                Calculate prescalers, time quanta (TQ), sync jumps (SJW), propagation delays, and exact baud rate percentage errors across popular MCU clock frequencies (8MHz, 16MHz, 80MHz, 240MHz).
+                Calculate prescalers, time quanta (TQ), sync jumps (SJW), propagation delays, and exact baud rate
+                percentage errors across popular MCU clock frequencies (8MHz, 16MHz, 80MHz, 240MHz).
               </p>
               <div class="tool-tags">
                 <span class="tag">Baud Error %</span>
@@ -280,11 +335,12 @@
             </div>
 
             <!-- Tool 7: Resistor Color Code & Voltage Divider -->
-            <div class="glass-card tool-dir-card" data-category="converters" data-keywords="resistor color code voltage divider ohms law rc filter analog circuit">
+            <div class="glass-card tool-dir-card" data-category="converters"
+              data-keywords="resistor color code voltage divider ohms law rc filter analog circuit">
               <div class="tool-card-top">
                 <div class="tool-icon-box emerald">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M18 20V10M12 20V4M6 20v-6"/>
+                    <path d="M18 20V10M12 20V4M6 20v-6" />
                   </svg>
                 </div>
                 <div class="tool-badges">
@@ -293,7 +349,8 @@
               </div>
               <h3 class="tool-title">Resistor & RC Filter Studio</h3>
               <p class="tool-summary">
-                Interactive 4-band and 5-band resistor color decoder, parallel resistance solver, loaded voltage divider output generator, and RC low-pass / high-pass cutoff calculator.
+                Interactive 4-band and 5-band resistor color decoder, parallel resistance solver, loaded voltage divider
+                output generator, and RC low-pass / high-pass cutoff calculator.
               </p>
               <div class="tool-tags">
                 <span class="tag">4/5-Band Resistors</span>
@@ -308,15 +365,16 @@
             </div>
 
             <!-- Tool 8: PDF Document Studio -->
-            <div class="glass-card tool-dir-card" data-category="media" data-keywords="pdf merge split extract rotate watermark stamp datasheet schematic document in-browser client-side">
+            <div class="glass-card tool-dir-card" data-category="media"
+              data-keywords="pdf merge split extract rotate watermark stamp datasheet schematic document in-browser client-side">
               <div class="tool-card-top">
                 <div class="tool-icon-box" style="background: rgba(239, 68, 68, 0.12); color: #ef4444;">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                    <polyline points="14 2 14 8 20 8"/>
-                    <line x1="16" y1="13" x2="8" y2="13"/>
-                    <line x1="16" y1="17" x2="8" y2="17"/>
-                    <polyline points="10 9 9 9 8 9"/>
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
                   </svg>
                 </div>
                 <div class="tool-badges">
@@ -326,7 +384,8 @@
               </div>
               <h3 class="tool-title">PDF Document Studio</h3>
               <p class="tool-summary">
-                100% Client-side in-browser PDF suite. Merge multiple datasheets, split &amp; extract pinout pages, rotate upside-down schematic scans, and watermark without uploading documents to remote servers.
+                100% Client-side in-browser PDF suite. Merge multiple datasheets, split &amp; extract pinout pages,
+                rotate upside-down schematic scans, and watermark without uploading documents to remote servers.
               </p>
               <div class="tool-tags">
                 <span class="tag">Merge PDFs</span>
@@ -342,13 +401,14 @@
             </div>
 
             <!-- Tool 9: Image & Embedded Asset Studio -->
-            <div class="glass-card tool-dir-card" data-category="media" data-keywords="image converter png jpg webp bmp embedded c-array bitmap oled ssd1306 tft st7789 ili9341 rgb565">
+            <div class="glass-card tool-dir-card" data-category="media"
+              data-keywords="image converter png jpg webp bmp embedded c-array bitmap oled ssd1306 tft st7789 ili9341 rgb565">
               <div class="tool-card-top">
                 <div class="tool-icon-box amber">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                    <circle cx="8.5" cy="8.5" r="1.5"/>
-                    <polyline points="21 15 16 10 5 21"/>
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <polyline points="21 15 16 10 5 21" />
                   </svg>
                 </div>
                 <div class="tool-badges">
@@ -358,7 +418,8 @@
               </div>
               <h3 class="tool-title">Image &amp; Embedded Asset Studio</h3>
               <p class="tool-summary">
-                Universal image transcoder (WebP, PNG, JPEG) and embedded C-array generator. Convert graphics into 1-bit monochrome bitmaps for SSD1306 OLEDs or 16-bit RGB565 arrays for TFT displays.
+                Universal image transcoder (WebP, PNG, JPEG) and embedded C-array generator. Convert graphics into 1-bit
+                monochrome bitmaps for SSD1306 OLEDs or 16-bit RGB565 arrays for TFT displays.
               </p>
               <div class="tool-tags">
                 <span class="tag">WebP / PNG / JPEG</span>
@@ -394,4 +455,5 @@
   <script src="../common_js/auth.js"></script>
   <script src="tools_dashboard.js"></script>
 </body>
+
 </html>

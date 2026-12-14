@@ -3,6 +3,7 @@ header('Content-Type: application/json; charset=utf-8');
 
 require_once __DIR__ . '/../common_php/session.php';
 require_once __DIR__ . '/../common_php/rate_limiter.php';
+require_once __DIR__ . '/../common_php/mailer.php';
 
 // Only allow POST requests
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -30,12 +31,24 @@ if (!verify_csrf_token($client_csrf)) {
 // 3. Input Extraction & Sanitization
 $firstName    = trim($_POST["firstName"] ?? "");
 $lastName     = trim($_POST["lastName"] ?? "");
+$email        = strtolower(trim($_POST["email"] ?? ""));
+$otpCode      = trim($_POST["otpCode"] ?? "");
 $mobileNumber = trim($_POST["mobileNumber"] ?? "");
 $dateOfBirth  = trim($_POST["dateOfBirth"] ?? "");
 $username_id  = trim($_POST["username"] ?? "");
 $rawPassword  = $_POST["password"] ?? "";
 
 // 4. Strict Validation
+if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    echo json_encode(["success" => false, "message" => "A valid email address is required."]);
+    exit();
+}
+
+if (empty($otpCode) || strlen($otpCode) !== 6) {
+    echo json_encode(["success" => false, "message" => "Please enter the 6-digit email verification code sent to your email."]);
+    exit();
+}
+
 if (empty($username_id) || empty($rawPassword)) {
     echo json_encode(["success" => false, "message" => "Username and password are required."]);
     exit();
@@ -72,6 +85,14 @@ $lastName  = mb_substr($lastName, 0, 50, 'UTF-8');
 // 5. Database Interaction
 $conn = require __DIR__ . '/../common_php/db.php';
 
+// Verify the OTP code against database
+if (!verify_otp($conn, $email, $otpCode, 'registration')) {
+    $conn->close();
+    record_failed_attempt('register', 10, 3600);
+    echo json_encode(["success" => false, "message" => "Invalid or expired verification code. Please check your email or click Resend Code."]);
+    exit();
+}
+
 // Check for existing username
 $checkStmt = $conn->prepare("SELECT id FROM users WHERE username = ? LIMIT 1");
 if (!$checkStmt) {
@@ -93,24 +114,39 @@ if ($checkResult->num_rows > 0) {
 }
 $checkStmt->close();
 
+// Check for existing email
+$emailStmt = $conn->prepare("SELECT id FROM users WHERE email = ? LIMIT 1");
+if ($emailStmt) {
+    $emailStmt->bind_param("s", $email);
+    $emailStmt->execute();
+    $emailRes = $emailStmt->get_result();
+    if ($emailRes->num_rows > 0) {
+        $emailStmt->close();
+        $conn->close();
+        echo json_encode(["success" => false, "message" => "This email address is already registered. Please sign in."]);
+        exit();
+    }
+    $emailStmt->close();
+}
+
 // Securely hash password with modern Bcrypt/Argon2
 $hashedPassword = password_hash($rawPassword, PASSWORD_DEFAULT);
 
-// Insert new user
-$stmt = $conn->prepare("INSERT INTO users (first_name, last_name, mobile_number, date_of_birth, username, password) VALUES (?, ?, ?, ?, ?, ?)");
+// Insert new verified user
+$stmt = $conn->prepare("INSERT INTO users (first_name, last_name, email, email_verified, mobile_number, date_of_birth, username, password) VALUES (?, ?, ?, 1, ?, ?, ?, ?)");
 if (!$stmt) {
     http_response_code(500);
     echo json_encode(["success" => false, "message" => "Failed to prepare user creation statement."]);
     exit();
 }
 
-$stmt->bind_param("ssssss", $firstName, $lastName, $mobileNumber, $dateOfBirth, $username_id, $hashedPassword);
+$stmt->bind_param("sssssss", $firstName, $lastName, $email, $mobileNumber, $dateOfBirth, $username_id, $hashedPassword);
 
 if ($stmt->execute()) {
     reset_rate_limit('register');
     echo json_encode([
         "success" => true,
-        "message" => "Registration successful! You may now sign in."
+        "message" => "Account successfully verified and created! You may now sign in."
     ]);
 } else {
     http_response_code(500);

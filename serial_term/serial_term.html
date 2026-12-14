@@ -1,19 +1,54 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
-  <title>Pro Serial Terminal | Trends For Sale (TFS)</title>
+  <title>Web Serial Terminal Online - Browser USB & COM Monitor | TFS</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Professional Web Serial Terminal by TFS. Direct USB and COM port monitor with baud rates up to 921,600, HEX/ASCII viewer, macro commands, and DTR/RTS pin control.">
-  
+  <meta name="description"
+    content="Free online Web Serial Terminal for USB-UART, COM ports, FTDI, CP2102, CH340, and STM32. Real-time baud rates up to 921,600, Hex/ASCII viewer, timestamps, and log export.">
+  <meta name="keywords"
+    content="web serial terminal, online serial monitor, chrome usb uart, ftdi com port monitor, baud rate terminal, web serial api">
+  <link rel="canonical" href="https://trendsforsale.com/serial_term/serial_term.html">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Web Serial Terminal Online - Browser USB & COM Monitor | TFS">
+  <meta property="og:description"
+    content="Zero-install Web Serial Terminal for USB-UART, COM ports, FTDI, and microcontrollers. Hex/ASCII view, custom baud rates, and live logging.">
+  <meta property="og:url" content="https://trendsforsale.com/serial_term/serial_term.html">
+  <meta property="og:image" content="https://trendsforsale.com/common_artifacts/icons/icon-512.png">
+
+  <!-- Schema.org SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TFS Web Serial Terminal",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All (Chromium)",
+    "browserRequirements": "Requires Web Serial API (Chrome, Edge, Opera)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Direct browser-to-hardware USB-to-UART COM port monitor supporting speeds up to 921,600 baud."
+  }
+  </script>
+
   <!-- Content Security Policy allowing Google Fonts and self assets -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval';">
-  
+
+  <!-- Microsoft Clarity Analytics -->
+  <script src="../common_js/clarity.js"></script>
+
   <!-- Design System & Styles -->
   <link rel="stylesheet" href="../common_css/design_system.css">
-  <link rel="stylesheet" href="../common_css/navbar.css">
+  <link rel="stylesheet" href="../common_css/navbar.css?v=2.1">
   <link rel="stylesheet" href="serial_term_style.css">
 </head>
+
 <body>
   <div class="terminal-app-layout">
     <!-- Top Workbench Header -->
@@ -22,7 +57,7 @@
         <a href="../home/home_page.html" class="term-brand" title="Return to TFS Home">
           <div class="term-logo-pill">
             <svg viewBox="0 0 24 24">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
             </svg>
           </div>
           <div class="term-brand-text">
@@ -43,8 +78,8 @@
         <div class="control-item">
           <button id="port-select-btn" class="btn btn-secondary btn-sm" title="Select USB / COM Device">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
-              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
             </svg>
             <span id="selected-port-label">Select COM Port</span>
           </button>
@@ -68,7 +103,7 @@
         <div class="control-item">
           <button id="connect-btn" class="btn btn-primary btn-sm">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="5 3 19 12 5 21 5 3"/>
+              <polygon points="5 3 19 12 5 21 5 3" />
             </svg>
             <span id="connect-btn-text">Connect</span>
           </button>
@@ -79,8 +114,9 @@
         <!-- Advanced Config Gear -->
         <button id="configure-btn" class="term-icon-btn" title="Advanced Serial Settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
         </button>
 
@@ -88,7 +124,8 @@
         <button id="theme-toggle-btn" class="term-icon-btn" title="Toggle Theme">
           <span id="theme-icon-slot">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+              <path
+                d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" />
             </svg>
           </span>
         </button>
@@ -113,7 +150,9 @@
       <div class="banner-content">
         <span class="banner-icon">⚠️</span>
         <div class="banner-text">
-          <strong>Web Serial API Not Supported:</strong> Your current browser does not support native Web Serial connections. Please open this page in <strong>Google Chrome, Microsoft Edge, Opera, or Brave</strong> on Desktop.
+          <strong>Web Serial API Not Supported:</strong> Your current browser does not support native Web Serial
+          connections. Please open this page in <strong>Google Chrome, Microsoft Edge, Opera, or Brave</strong> on
+          Desktop.
         </div>
       </div>
     </div>
@@ -129,14 +168,16 @@
               <span class="console-title">Output Stream</span>
               <div class="traffic-metrics">
                 <span class="metric-chip rx" title="Received Bytes">RX: <strong id="rx-bytes-count">0</strong> B</span>
-                <span class="metric-chip tx" title="Transmitted Bytes">TX: <strong id="tx-bytes-count">0</strong> B</span>
+                <span class="metric-chip tx" title="Transmitted Bytes">TX: <strong id="tx-bytes-count">0</strong>
+                  B</span>
               </div>
             </div>
 
             <div class="console-actions">
               <!-- View Mode Toggle -->
               <div class="view-mode-selector">
-                <button class="mode-btn active" id="mode-ascii-btn" data-mode="ascii" title="Text ASCII View">ASCII</button>
+                <button class="mode-btn active" id="mode-ascii-btn" data-mode="ascii"
+                  title="Text ASCII View">ASCII</button>
                 <button class="mode-btn" id="mode-hex-btn" data-mode="hex" title="Hexadecimal Byte View">HEX</button>
               </div>
 
@@ -153,9 +194,9 @@
               <!-- Save Log Button -->
               <button id="savelog-btn" class="console-btn" title="Download Output Log (.txt)">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
                 Export
               </button>
@@ -202,7 +243,7 @@
               <input type="text" id="input-box" placeholder="Enter message or command to send..." autocomplete="off">
               <button id="send-btn" class="btn btn-primary btn-sm">Send</button>
             </div>
-            
+
             <div class="transmission-options">
               <div class="option-item">
                 <label for="line-ending">Line Ending:</label>
@@ -331,4 +372,5 @@
   <script src="../common_js/auth.js"></script>
   <script src="serial_term_script.js"></script>
 </body>
+
 </html>
